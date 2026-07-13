@@ -240,3 +240,32 @@ def clear_history():
     connection.commit()
 
     connection.close()
+
+def get_all_history():
+
+    connection = get_connection()
+
+    cursor = connection.cursor()
+
+    cursor.execute("""
+
+        SELECT
+
+            processed_at,
+            file_name,
+            file_type,
+            rule_name,
+            destination,
+            status
+
+        FROM automation_history
+
+        ORDER BY id DESC
+
+    """)
+
+    history = cursor.fetchall()
+
+    connection.close()
+
+    return history
