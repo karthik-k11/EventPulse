@@ -62,7 +62,7 @@
 
             <div class="card-value">
 
-                {{ files_processed }}
+                {{ files_processed }} Files
 
             </div>
 
@@ -78,7 +78,7 @@
 
             <div class="card-value">
 
-                {{ automations_completed }}
+                {{ automations_completed }} Successful
 
             </div>
 
@@ -94,7 +94,7 @@
 
             <div class="card-value">
 
-                {{ files_skipped }}
+                {{ files_skipped }} Files
 
             </div>
 
@@ -104,13 +104,13 @@
 
             <div class="card-title">
 
-                Most Processed Type
+                Most Automated Category
 
             </div>
 
             <div class="card-value">
 
-                {{ most_processed_type }}
+                {{ most_processed_type }} Folder
 
             </div>
 
@@ -213,15 +213,39 @@
 
             <h3>
 
-                {{ item.file }}
+                {{ item.file_name }}
 
             </h3>
 
             <p>
 
-                {{ item.action }}
+            {% if item.status == "Success" %}
+
+            Moved to
+
+            <strong>{{ item.destination }}</strong>
+
+            {% else %}
+
+            No automation rule matched
+
+            {% endif %}
 
             </p>
+
+            <div class="activity-status">
+
+                {% if item.status == "Success" %}
+
+                    Success
+
+                {% else %}
+
+                    Skipped
+
+                {% endif %}
+
+            </div>
 
             <div class="time">
 
@@ -303,11 +327,11 @@
 
                     {% if monitoring %}
 
-                        Active
+                        🟢 Active
 
                     {% else %}
 
-                        Stopped
+                        🔴 Stopped
 
                     {% endif %}
 

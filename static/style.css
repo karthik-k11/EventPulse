@@ -567,3 +567,88 @@ tr:hover{
     }
 
 }
+
+.activity-status{
+
+    display:inline-block;
+
+    margin-top:10px;
+
+    padding:5px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    background:#eef4ff;
+
+    color:#2d5be3;
+
+}
+
+.history-search{
+
+    display:flex;
+
+    gap:15px;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.history-search .folder-input{
+
+    flex:1;
+
+    margin-bottom:0;
+
+}
+
+.history-search button{
+
+    white-space:nowrap;
+
+}
+
+.pagination{
+
+    margin-top:30px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.pagination a{
+
+    text-decoration:none;
+
+    color:#1f3b63;
+
+    font-weight:bold;
+
+}
+
+.pagination span{
+
+    font-weight:bold;
+
+}
+.history-count{
+
+    margin-top:20px;
+
+    color:#666;
+
+    font-size:14px;
+
+}

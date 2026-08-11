@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EventPulse - Settings</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            EventPulse
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/history">History</a>
+
+            <a href="/settings">Settings</a>
+
+        </div>
+
+    </nav>
+
+    <section class="hero">
+
+        <h1>Settings</h1>
+
+        <p>
+
+            View the current EventPulse configuration.
+
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>
+
+            Automation Rules
+
+        </h2>
+
+        <table>
+
+            <tr>
+
+                <th>File Type</th>
+
+                <th>Rule</th>
+
+                <th>Destination</th>
+
+            </tr>
+
+            {% for rule in automation_rules %}
+
+            <tr>
+
+                <td>{{ rule.file_types }}</td>
+
+                <td>{{ rule.rule }}</td>
+
+                <td>{{ rule.destination }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>
+
+            Destination Folders
+
+        </h2>
+
+        <table>
+
+            <tr>
+
+                <th>Category</th>
+
+                <th>Folder</th>
+
+            </tr>
+
+            <tr>
+
+                <td>Documents</td>
+
+                <td>{{ documents_folder }}</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Data</td>
+
+                <td>{{ data_folder }}</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Images</td>
+
+                <td>{{ images_folder }}</td>
+
+            </tr>
+
+        </table>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>
+
+            Monitoring Status
+
+        </h2>
+
+        <div class="summary-value">
+
+            {% if monitoring %}
+
+                🟢 Active
+
+            {% else %}
+
+                🔴 Stopped
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+
+    <section class="panel">
+
+        <h2>
+
+            Application
+
+        </h2>
+
+        <table>
+
+            <tr>
+
+                <td>Version</td>
+
+                <td>Basic V2.0</td>
+
+            </tr>
+
+        <tr>
+
+            <td>Database</td>
+
+            <td>SQLite</td>
+
+        </tr>
+
+        <tr>
+
+            <td>Automation Engine</td>
+
+            <td>Enabled</td>
+
+        </tr>
+
+    </table>
+
+</section>
+
+    <div class="footer">
+
+        EventPulse © 2026
+
+        <br><br>
+
+        Automate workflows the moment an event happens.
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
