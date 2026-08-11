@@ -62,16 +62,108 @@
             History
 
         </h2>
+        <form method="GET" class="history-search">
+
+            <input
+
+                type="text"
+
+                name="search"
+
+                placeholder="Search filename..."
+
+                value="{{ search }}"
+
+                class="folder-input">
+
+            <select
+                name="status"
+                class="folder-input">
+
+                <option value="">All Status</option>
+
+                <option value="Success"
+                    {% if status == "Success" %}selected{% endif %}>
+                    Success
+                </option>
+
+                <option value="Skipped"
+                    {% if status == "Skipped" %}selected{% endif %}>
+                    Skipped
+                </option>
+
+            </select>
+
+            <button
+                type="submit"
+                class="save-btn">
+
+                Search
+
+            </button>
+
+        </form>
+        <form
+            method="POST"
+            action="/clear-history">
+
+            <button
+                class="stop-btn"
+                onclick="return confirm('Delete all history?');">
+
+                Clear History
+
+            </button>
+
+        </form>
+
+        <form
+            method="GET"
+            action="/export-history">
+
+            <input
+                type="hidden"
+                name="search"
+                value="{{ search }}">
+
+            <input
+                type="hidden"
+                name="status"
+                value="{{ status }}">
+
+            <button
+                type="submit"
+                class="start-btn">
+
+                Export CSV
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <br>
+
+        <br>
+
+        <br>
 
         <table>
 
             <tr>
 
-                <th>Time</th>
+                <th>Processed At</th>
 
                 <th>File</th>
 
-                <th>Result</th>
+                <th>Type</th>
+
+                <th>Rule</th>
+
+                <th>Destination</th>
+
+                <th>Status</th>
 
             </tr>
 
@@ -79,29 +171,60 @@
 
             <tr>
 
-                <td>
+                <td>{{ row[5] }}</td>
 
-                    {{ row[0] }}
+                <td>{{ row[0] }}</td>
 
-                </td>
+                <td>{{ row[1] }}</td>
 
-                <td>
+                <td>{{ row[2] }}</td>
 
-                    {{ row[1] }}
+                <td>{{ row[3] }}</td>
 
-                </td>
-
-                <td>
-
-                    {{ row[2] }}
-
-                </td>
+                <td>{{ row[4] }}</td>
 
             </tr>
 
             {% endfor %}
-
         </table>
+        <p class="history-count">
+
+            Showing {{ history_data|length }}
+            of {{ total_records }} records
+
+        </p>
+
+        <br>
+
+        <div class="pagination">
+
+            {% if page > 1 %}
+
+            <a href="/history?page={{ page-1 }}&search={{ search }}&status={{ status }}">
+
+                Previous
+
+            </a>
+
+            {% endif %}
+
+            <span>
+
+                Page {{ page }} of {{ total_pages }}
+
+            </span>
+
+            {% if page < total_pages %}
+
+            <a href="/history?page={{ page+1 }}&search={{ search }}&status={{ status }}">
+
+                Next
+
+            </a>
+
+            {% endif %}
+
+        </div>
 
     </section>
         <div class="footer">
