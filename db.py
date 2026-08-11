@@ -96,19 +96,37 @@ def save_automation_result(
 
     connection.close()
 
-def get_total_records():
+def get_total_records(search="", status=""):
 
     connection = get_connection()
 
     cursor = connection.cursor()
 
-    cursor.execute("""
-
+    query = """
         SELECT COUNT(*)
-
         FROM automation_history
+        WHERE 1=1
+    """
 
-    """)
+    parameters = []
+
+    if search:
+
+        query += """
+            AND LOWER(file_name) LIKE ?
+        """
+
+        parameters.append(f"%{search.lower()}%")
+
+    if status:
+
+        query += """
+            AND status = ?
+        """
+
+        parameters.append(status)
+
+    cursor.execute(query, parameters)
 
     total = cursor.fetchone()[0]
 
@@ -117,7 +135,7 @@ def get_total_records():
     return total
 
 
-def get_history(page=1, per_page=10):
+def get_history(page=1, per_page=10, search="", status=""):
 
     connection = get_connection()
 
@@ -125,26 +143,45 @@ def get_history(page=1, per_page=10):
 
     offset = (page - 1) * per_page
 
-    cursor.execute("""
-
+    query = """
         SELECT
-
             file_name,
             file_type,
             rule_name,
             destination,
             status,
             processed_at
-
         FROM automation_history
+        WHERE 1=1
+    """
 
+    parameters = []
+
+    if search:
+
+        query += """
+            AND LOWER(file_name) LIKE ?
+        """
+
+        parameters.append(f"%{search.lower()}%")
+
+    if status:
+
+        query += """
+            AND status = ?
+        """
+
+        parameters.append(status)
+
+    query += """
         ORDER BY id DESC
-
         LIMIT ?
-
         OFFSET ?
+    """
 
-    """, (per_page, offset))
+    parameters.extend([per_page, offset])
+
+    cursor.execute(query, parameters)
 
     history = cursor.fetchall()
 
@@ -241,28 +278,47 @@ def clear_history():
 
     connection.close()
 
-def get_all_history():
+def get_all_history(search="", status=""):
 
     connection = get_connection()
 
     cursor = connection.cursor()
 
-    cursor.execute("""
-
+    query = """
         SELECT
-
             processed_at,
             file_name,
             file_type,
             rule_name,
             destination,
             status
-
         FROM automation_history
+        WHERE 1=1
+    """
 
+    parameters = []
+
+    if search:
+
+        query += """
+            AND LOWER(file_name) LIKE ?
+        """
+
+        parameters.append(f"%{search.lower()}%")
+
+    if status:
+
+        query += """
+            AND status = ?
+        """
+
+        parameters.append(status)
+
+    query += """
         ORDER BY id DESC
+    """
 
-    """)
+    cursor.execute(query, parameters)
 
     history = cursor.fetchall()
 
