@@ -16,6 +16,38 @@ Automate workflows the moment an event happens.
 - Settings page
 - Rule statistics
 
+## Screenshots
+
+### Dashboard Monitoring
+
+Shows the selected folder, monitoring controls, dashboard statistics, and the current monitoring status.
+
+![Dashboard Monitoring](screenshots/dashboard-monitoring.png)
+
+---
+
+### Dashboard Activity
+
+Displays recent automation activity and updated processing statistics after files have been processed.
+
+![Dashboard Activity](screenshots/dashboard-activity.png)
+
+---
+
+### Automation History
+
+Shows the complete automation history, including processed files, applied rules, destinations, and statuses.
+
+![History](screenshots/history-page.png)
+
+---
+
+### Settings
+
+Displays the configured automation rules, destination folders, monitoring status, and application information.
+
+![Settings](screenshots/settings-page.png)
+
 ## Technologies
 
 - Python
