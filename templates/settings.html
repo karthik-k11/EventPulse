@@ -198,6 +198,39 @@
     </table>
 
 </section>
+<section class="panel">
+
+    <h2>
+
+        Rule Statistics
+
+    </h2>
+
+    <table>
+
+        <tr>
+
+            <th>Rule</th>
+
+            <th>Executions</th>
+
+        </tr>
+
+        {% for rule in rule_statistics %}
+
+        <tr>
+
+            <td>{{ rule[0] }}</td>
+
+            <td>{{ rule[1] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</section>
 
     <div class="footer">
 

@@ -1,12 +1,29 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("EventPulse loaded successfully.");
-
     highlightActivePage();
 
     attachStopConfirmation();
 
+    const messages = document.querySelectorAll(".flash-message");
+
+    messages.forEach(function (message) {
+
+        setTimeout(function () {
+
+            message.style.opacity = "0";
+
+            setTimeout(function () {
+
+                message.remove();
+
+            }, 300);
+
+        }, 3000);
+
+    });
+
 });
+
 
 function highlightActivePage() {
 
@@ -28,6 +45,7 @@ function highlightActivePage() {
 
 }
 
+
 function attachStopConfirmation() {
 
     const stopButton = document.querySelector(".stop-btn");
@@ -41,9 +59,7 @@ function attachStopConfirmation() {
     stopButton.addEventListener("click", function (event) {
 
         const confirmStop = confirm(
-
             "Stop monitoring the selected folder?"
-
         );
 
         if (!confirmStop) {

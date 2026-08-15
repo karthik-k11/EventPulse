@@ -652,3 +652,8 @@ tr:hover{
     font-size:14px;
 
 }
+.flash-message{
+
+    transition: opacity 0.3s ease;
+
+}

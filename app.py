@@ -5,7 +5,7 @@ from flask import Response
 
 from monitor import start_monitoring, stop_monitoring, activity_log
 from config import create_destination_folders, DESTINATION_FOLDERS, AUTOMATION_RULES
-from db import initialize_database, get_history, get_dashboard_statistics, clear_history, get_total_records, get_all_history
+from db import initialize_database, get_history, get_dashboard_statistics, clear_history, get_total_records, get_all_history, get_rule_statistics
 
 
 app = Flask(__name__)
@@ -208,6 +208,7 @@ def export_history():
 
 @app.route("/settings")
 def settings():
+    rule_statistics = get_rule_statistics()
 
     return render_template(
 
@@ -223,7 +224,9 @@ def settings():
 
         images_folder=DESTINATION_FOLDERS["images"],
 
-        automation_rules=AUTOMATION_RULES
+        automation_rules=AUTOMATION_RULES,
+
+        rule_statistics=rule_statistics
 
     )
 

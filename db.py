@@ -325,3 +325,33 @@ def get_all_history(search="", status=""):
     connection.close()
 
     return history
+
+def get_rule_statistics():
+
+    connection = get_connection()
+
+    cursor = connection.cursor()
+
+    cursor.execute("""
+
+        SELECT
+
+            rule_name,
+
+            COUNT(*)
+
+        FROM automation_history
+
+        WHERE status = "Success"
+
+        GROUP BY rule_name
+
+        ORDER BY COUNT(*) DESC
+
+    """)
+
+    statistics = cursor.fetchall()
+
+    connection.close()
+
+    return statistics
